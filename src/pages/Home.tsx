@@ -35,7 +35,7 @@ export default function Home() {
   return (
     <section className="fixed inset-0 z-20 bg-bg-primary">
       <div className="h-full w-full p-8 box-border">
-        <div className="w-full h-full border-2 border-border-strong rounded-sm overflow-hidden">
+        <div className="w-full h-full border-2 border-border-strong rounded-ui overflow-hidden">
           <canvas
             className="w-full h-full block"
             ref={canvasRef}
