@@ -1,3 +1,7 @@
+/**
+ * Headshot — renders a 3D head scan as a theme-aware point cloud that tilts
+ * toward the pointer and swarms while hovered.
+ */
 import { useRef, useEffect, useLayoutEffect, useState } from 'react';
 import { HeadshotThreeService } from '@/utils/services/headshotThreeService';
 import { useTheme } from '@/provider/ThemeContext';
@@ -15,7 +19,6 @@ export function Headshot({
     x: 0,
     y: 0,
   });
-  const [isModelLoaded, setIsModelLoaded] = useState<boolean>(false);
   const { isDark } = useTheme();
   const isDarkRef = useRef(isDark);
 
@@ -27,8 +30,6 @@ export function Headshot({
 
       const checkModelLoaded = setInterval(() => {
         if (threeServiceRef.current?.model) {
-          setIsModelLoaded(true);
-          console.log(isModelLoaded, 'model loaded');
           threeServiceRef.current.setRenderMode('pointcloud');
           clearInterval(checkModelLoaded);
         }
@@ -90,7 +91,7 @@ export function Headshot({
   return (
     <canvas
       ref={canvasRef}
-      className=""
+      className="w-full"
       style={{
         aspectRatio: '1/1',
         maxWidth: '500px',

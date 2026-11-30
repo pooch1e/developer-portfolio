@@ -1,90 +1,84 @@
 /**
- * Header — site title, role subtitle, and primary navigation (internal routes
- * plus external profile links). Transparent over the home scene, solid elsewhere.
+ * Header — on the home page, a large name, role and positioning line over the
+ * scene with stacked navigation; on inner pages, a compact single-row bar so
+ * the content comes first.
  */
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+
+const ROLE = "Frontend Engineer";
+const POSITIONING =
+  "I build interactive, data-rich interfaces for the web, mostly with React, WebGL and GLSL. Based in London and Melbourne.";
+
+const internalLinks = [
+  { to: "/projects", label: "Projects" },
+  { to: "/about", label: "About" },
+];
+
+const externalLinks = [
+  { href: "https://github.com/pooch1e", label: "GitHub" },
+  { href: "https://www.linkedin.com/in/joel-kram/", label: "LinkedIn" },
+];
+
+const linkClass = "underline underline-offset-4 decoration-1 hover:bg-highlight-hover";
+
+function NavLinks({ direction }: { direction: "row" | "column" }) {
+  const layout = direction === "row" ? "flex-row gap-6" : "flex-col items-start gap-3";
+  return (
+    <nav aria-label="Main navigation" className={`flex ${layout} font-departure`}>
+      {internalLinks.map(({ to, label }) => (
+        <NavLink
+          key={to}
+          to={to}
+          className={({ isActive }) =>
+            `${linkClass} ${isActive ? "text-text-primary" : "text-text-secondary"}`
+          }
+        >
+          {label}
+        </NavLink>
+      ))}
+      {externalLinks.map(({ href, label }) => (
+        <a
+          key={href}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${linkClass} text-text-secondary`}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
 
 export default function Header() {
-  const location = useLocation();
-  const isHomePage = location.pathname === "/";
+  const isHomePage = useLocation().pathname === "/";
 
-  const headerClasses = isHomePage
-    ? "p-12 bg-transparent z-40 w-full relative"
-    : "p-12 bg-bg-primary z-40 w-full relative";
-
-  return (
-    <header className={headerClasses} role="banner">
-      <div className="text mb-2 text-text-primary text-1xl font-departure tracking-[-0.3px]">
-        <h1 className="text-8xl hover:bg-highlight-hover inline-block">
-          <Link to="/" aria-label="Joel Kram - Home page">
+  if (isHomePage) {
+    return (
+      <header className="relative z-40 p-12 text-text-primary">
+        <h1 className="font-departure text-6xl md:text-8xl tracking-[-0.3px] inline-block hover:bg-highlight-hover">
+          <Link to="/" aria-label="Joel Kram, home">
             Joel Kram
           </Link>
         </h1>
-        <p className="text-base" role="doc-subtitle">
-          Frontend Software Developer
-        </p>
-      </div>
-      <nav
-        className="nav text-xl text-text-primary font-departure flex flex-col mt-4 gap-4 items-start"
-        role="navigation"
-        aria-label="Main navigation"
-      >
-        <span className="hover:bg-highlight-hover">
-          {" "}
-          <Link
-            to="/experience"
-            aria-label="View my recent experience"
-            className="underline"
-          >
-            Experience
-          </Link>
-        </span>
-        <span className="hover:bg-highlight-hover">
-          {" "}
-          <Link
-            to="/projects"
-            aria-label="View my projects and work portfolio"
-            className="underline"
-          >
-            Projects
-          </Link>
-        </span>
-        <span className="hover:bg-highlight-hover">
-          {" "}
-          <Link
-            to="/contact"
-            aria-label="Get in touch with me"
-            className="underline"
-          >
-            Contact
-          </Link>
-        </span>
-        <div
-          role="group"
-          aria-label="External profiles"
-          className="flex gap-4 flex-col"
-        >
-          <span className="hover:bg-highlight-hover">
-            <a
-              href="https://github.com/pooch1e"
-              target="_blank"
-              className="underline w-1"
-            >
-              Github
-            </a>
-          </span>
-          <span className="hover:bg-highlight-hover">
-            {" "}
-            <a
-              href="https://www.linkedin.com/in/joel-kram/"
-              target="_blank"
-              className="underline w-1"
-            >
-              LinkedIn
-            </a>
-          </span>
+        <p className="font-departure text-base mt-2">{ROLE}</p>
+        <p className="mt-4 max-w-md text-text-secondary leading-relaxed">{POSITIONING}</p>
+        <div className="mt-8 text-lg">
+          <NavLinks direction="column" />
         </div>
-      </nav>
+      </header>
+    );
+  }
+
+  return (
+    <header className="sticky top-0 z-40 bg-bg-primary">
+      <div className="px-6 md:px-12 py-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <Link to="/" className="font-departure text-xl text-text-primary hover:bg-highlight-hover">
+          Joel Kram
+        </Link>
+        <NavLinks direction="row" />
+      </div>
     </header>
   );
 }
