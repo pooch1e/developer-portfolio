@@ -1,70 +1,46 @@
-import { ImageContainer } from './ImageContainer';
-import { TechChip } from '@/components/ui/TechChip';
-import type { ncNewsProjectType } from '@/data/projects';
+/**
+ * ProjectCard — one featured project: preview image, title, a one-line
+ * summary, a plain comma-separated stack line, and its links. Each part sits
+ * on a row of the parent grid's subgrid, so titles, stack lines and links line
+ * up across cards in the same row even when the text above them wraps
+ * differently.
+ */
+import { Link } from "react-router-dom";
+import type { FeaturedProject } from "@/data/projects";
+import { ExternalLinks } from "./ExternalLinks";
 
-export default function ProjectCard({
-  title,
-  image,
-  description,
-  technologies,
-  links,
-}: ncNewsProjectType) {
+export default function ProjectCard({ title, image, summary, tags, status, caseStudy, links }: FeaturedProject) {
   return (
-    <section className="flex flex-col md:flex-row gap-6 md:gap-8 p-6 bg-bg-primary border border-border-primary shadow-sm">
-      {/* Image Section */}
-      <div className="w-full md:w-2/5 lg:w-1/3 flex-shrink-0 overflow-hidden border border-border-primary max-h-64 md:max-h-none">
-        <ImageContainer imageUrl={image} />
+    <article className="grid grid-rows-subgrid row-span-5 gap-y-2">
+      <img
+        src={image}
+        alt={`Screenshot of ${title}`}
+        className="block w-full aspect-[4/3] object-cover rounded-ui border border-border-primary mb-2"
+      />
+
+      <h3 className="font-departure text-xl text-text-primary tracking-[-0.3px]">
+        {caseStudy ? (
+          <Link to={caseStudy} className="hover:bg-highlight-hover">
+            {title}
+          </Link>
+        ) : (
+          title
+        )}
+        {status && <span className="ml-3 text-sm text-text-muted">{status}</span>}
+      </h3>
+
+      <p className="text-text-secondary leading-relaxed">{summary}</p>
+
+      <p className="font-departure text-sm text-text-muted">{tags.join(", ")}</p>
+
+      <div className="flex flex-wrap content-start gap-x-5 gap-y-2 pt-2 font-departure text-sm">
+        {caseStudy && (
+          <Link to={caseStudy} className="text-text-primary underline underline-offset-4 decoration-1 hover:bg-highlight-hover">
+            Read the case study
+          </Link>
+        )}
+        <ExternalLinks links={links} />
       </div>
-
-
-      <div className="flex-1 flex flex-col gap-4 pr-6">
-        <h4 className="text-2xl font-departure text-text-primary tracking-[-0.3px]">
-          {title}
-        </h4>
-
-        <p className="text-text-secondary leading-relaxed mb-4">
-          {description}
-        </p>
-
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-
-          {technologies.length > 0 && (
-            <div className="sm:col-span-2">
-              <span className="block text-text-muted text-xs uppercase tracking-wider mb-2 font-departure">
-                Technologies
-              </span>
-              <div className="flex flex-wrap items-center gap-3">
-                {technologies.map((tech) => (
-                  <TechChip key={tech.name} name={tech.name} icon={tech.icon} />
-                ))}
-              </div>
-            </div>
-          )}
-
-
-          {links.length > 0 && (
-            <div className="sm:col-span-2 mt-2">
-              <span className="block text-text-muted text-xs uppercase tracking-wider mb-2 font-departure">
-                Links
-              </span>
-              <div className="flex flex-wrap gap-4">
-                {links.map((link, index) => (
-                  <a
-                    key={index}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-departure text-text-primary hover:text-accent border-b border-border-primary hover:border-accent pb-0.5 transition-all"
-                  >
-                    {link.label} →
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
+    </article>
   );
 }
