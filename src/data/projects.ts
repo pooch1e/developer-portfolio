@@ -93,6 +93,44 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const otherProjects: OtherProject[] = [
   {
+    title: "Five Hundred",
+    summary:
+      "The Australian card game for four, live in the browser. Each room is a Cloudflare Durable Object running a pure rules engine shared with the client, and empty seats go to bots that forget cards like people do.",
+    links: [{label: 'code', url: 'https://github.com/pooch1e/five-hundred'}, {label: 'live', url: 'https://five-hundred.joelnskram.workers.dev/'}],
+  },
+  {
+    title: "Katas",
+    summary:
+      "Test-first courses I wrote to learn languages: JavaScript with vitest (language, data structures and OOP), Go with testify, and C# with xUnit.",
+    links: [
+      { label: "JS", url: "https://github.com/pooch1e/js-katas" },
+      { label: "Go", url: "https://github.com/pooch1e/go-katas" },
+    ],
+  },
+  {
+    title: "Recipe Tracker",
+    summary:
+      "A mobile-first PWA for a household's shared recipes: one Cloudflare Worker serving React and a Hono API on D1, behind Cloudflare Access, tested against a real local database.",
+    links: [],
+  },
+  {
+    title: "Birthday games",
+    summary:
+      "Two small web games given as gifts: walk a circular labyrinth collecting memories. Pixi with one shader drawing the whole character grid, a procedurally built maze, and every decision recorded as an ADR.",
+    links: [{label: 'code', url: 'https://github.com/pooch1e/artsite'}],
+  },
+  {
+    title: "Save the date",
+    summary: "A live invitation site for a client's 30th: tap the flower open, then register interest through Netlify Forms.",
+    links: [{label: 'code', url: 'https://github.com/pooch1e/daisy-birthday'}],
+  },
+  {
+    title: "Status reports",
+    summary:
+      "A cron job runs a Claude Code skill that writes my weekly work report from git, GitHub and issue-tracker data, with a plain shell watchdog that opens an issue if a run fails silently.",
+    links: [{label: 'private', url: '/projects'}],
+  },
+  {
     title: "SparkForge",
     summary: "Random prompt tables for creative writing and role-playing games, with a tested Next.js API.",
     links: [{ label: "Code", url: "https://github.com/pooch1e/spark-tables" }],
@@ -107,24 +145,11 @@ export const otherProjects: OtherProject[] = [
     ],
   },
   {
-    title: "Weather Me",
-    summary: "A Next.js weather app with city search, geolocation and a seven-day forecast.",
-    links: [{ label: "Code", url: "https://github.com/pooch1e/weather-me" }],
-  },
-  {
     title: "Artist website",
     summary: "A splash page for the artist Madge Zhou, built in React.",
     links: [
       { label: "Live", url: "https://www.madzoo.lol/" },
       { label: "Code", url: "https://github.com/pooch1e/madge-website" },
-    ],
-  },
-  {
-    title: "Birthday website",
-    summary: "A deliberately garish birthday card in plain HTML, CSS and JavaScript, with messages from friends.",
-    links: [
-      { label: "Live", url: "https://trudibirthday.studio/" },
-      { label: "Code", url: "https://github.com/pooch1e/trudiBirthdayCard" },
     ],
   },
 ];
