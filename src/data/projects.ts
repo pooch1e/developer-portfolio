@@ -46,7 +46,7 @@ export const featuredProjects: FeaturedProject[] = [
     title: "Three.js Experiments",
     image: threeJsImage,
     summary:
-      "My longest-running project: around fifteen WebGL scenes and shader studies in one React app, from GPGPU particle fields to audio-reactive pieces, with its own API on Cloudflare.",
+      "Varying WebGL scenes and shader studies in one React app, from GPGPU particle fields to audio-reactive pieces, with its own API on Cloudflare.",
     tags: ["React", "Three.js", "GLSL", "Hono", "Cloudflare Workers"],
     caseStudy: "/projects/three-js-experiments",
     links: [
