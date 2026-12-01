@@ -1,2 +1,2 @@
 export { default as HomeSplash } from './Home';
-export { default as ContactPage } from './Contact';
+export { default as AboutPage } from './About';

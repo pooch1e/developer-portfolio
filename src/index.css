@@ -1,6 +1,7 @@
 /**
- * Global styles — Tailwind v4 entry point, semantic colour tokens for light
- * and dark themes, motion tokens, and the intro overlay's typography.
+ * Global styles — Tailwind v4 entry point, the two-typeface system (Departure
+ * Mono for display and labels, a neutral sans for reading), the 2px radius
+ * token, and semantic colour tokens for light and dark themes.
  */
 @import "tailwindcss";
 
@@ -13,7 +14,6 @@
 }
 
 @theme {
-  /* Semantic Colors */
   --color-bg-primary: var(--bg-primary);
   --color-bg-secondary: var(--bg-secondary);
   --color-surface: var(--surface);
@@ -31,9 +31,10 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 
-  /* Layout & Typography */
   --font-departure: "Departure Mono", monospace;
-  --radius-card: 12px;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --radius-ui: 2px;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -59,8 +60,7 @@
   }
 
   .dark {
-    /* Mirrored by the WebGL clear colour (BackgroundColourTheme.ts) and the
-       pre-CSS loader in index.html — keep all three in sync. */
+    /* --bg-primary is mirrored as DARK_BG in World/services/BackgroundColourTheme.ts. */
     --bg-primary: #222222; /* soot */
     --bg-secondary: #18181b; /* zinc-900 */
     --surface: #444444; 
@@ -81,10 +81,17 @@
   }
 }
 
+/* Stops the rubber-band overshoot at the top and bottom of the page. */
+html,
 body {
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-departure);
 }
 
 /* Theme switches crossfade as one snapshot (see ThemeProvider). */
@@ -98,28 +105,4 @@ body {
    snapshot and visibly finish after the crossfade. */
 :root:active-view-transition * {
   transition: none !important;
-}
-
-.introText {
-  min-width: 600px;
-}
-.introText h1 {
-  font-size: 3rem;
-  font-weight: 400;
-  color: #09090b;
-  letter-spacing: -0.3px;
-  font-family: var(--font-departure);
-}
-.introText h2 {
-  font-size: 1rem;
-  color: #3f3f46;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-family: var(--font-departure);
-}
-.introText h3 {
-  font-size: 0.75rem;
-  color: #3f3f46;
-  letter-spacing: 0.1em;
-  font-family: var(--font-departure);
 }

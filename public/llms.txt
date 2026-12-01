@@ -1,25 +1,30 @@
 # Joel Kram
 
-> Portfolio of Joel Kram, a frontend-focused full-stack developer. The site is an interactive React and Three.js experience with a 3D intro, a project showcase and a contact page.
+> Portfolio of Joel Kram, a frontend engineer based in London and Melbourne, building interactive, data-rich interfaces for the web with React, WebGL and GLSL.
 
 ## Pages
 
-- Home (/): Three.js splash scene
-- Projects (/projects): Selected projects with descriptions, tech stacks and links
-- Contact (/contact): Email and social links
+- Home (/): Name, role, positioning line and a Three.js shader scene
+- Projects (/projects): Selected work with summaries, stacks and links, followed by smaller and earlier projects
+- Three.js Experiments case study (/projects/three-js-experiments): The scenes, the shared scene architecture, audio-reactive triggers and the move from Go to Cloudflare Workers
+- SkaCube case study (/projects/skacube): How SkaCube's data, volume shader, design system and deployment fit together
+- About (/about): Bio, current role at Sentric/Believe, email, résumé and location
 
-## Projects
+## Selected work
 
-- [kr8](https://github.com/bluesky2006/kr8-server): Digital crate-digging app for DJs (Electron, Express, Postgres, React Native). Work in progress, built with Simon Busby.
-- [SparkForge](https://github.com/pooch1e/spark-tables): Random prompt tables for creative writing and RPGs (Next.js, Drizzle, Three.js). Work in progress.
-- [NC News](https://nc-news-jkram.netlify.app/): Reddit-style news frontend (React, Tailwind).
-- [NC News API](https://github.com/pooch1e/NC-News-Project): RESTful backend (Node, Express, PostgreSQL).
-- [Artist Website](https://www.madzoo.lol/): Splash page for artist Madge Zhou (React, Tailwind).
-- [Birthday Website](https://trudibirthday.studio/): Vanilla HTML, CSS and JavaScript birthday site.
-- [OpenGallery](https://www.opencurator.xyz/): Virtual exhibitions curated from Harvard, Met and Chicago museum APIs.
+- [SkaCube](https://skacube-blond.vercel.app/): Browser viewer for simulated SKA-Low radio telescope data with a custom volume shader (Next.js, Three.js, GLSL, Flask, GraphQL, Google Cloud Run).
+- [Three.js Experiments](https://arczpng.com): Around fifteen WebGL scenes and shader studies in one React app, including audio-reactive pieces, with a Hono API on Cloudflare Workers and D1 (React, Three.js, GLSL).
+- [Task-CLI](https://github.com/pooch1e/task-cli): Go command-line tool that turns plain-English feature descriptions into user stories and tasks stored in SQLite.
+- [OpenGallery](https://www.opencurator.xyz/): Virtual exhibitions curated from the Harvard, Met and Chicago museum collections (Next.js, TypeScript).
+- [kr8](https://github.com/bluesky2006/kr8-desktop): Crate-digging app for DJs on desktop and mobile (Electron, React Native, Express, PostgreSQL). In progress, built with Simon Busby.
+
+## Other work
+
+- [SparkForge](https://github.com/pooch1e/spark-tables): Random prompt tables for creative writing and role-playing games.
+- [NC News](https://nc-news-jkram.netlify.app/): Reddit-style news site with its own Express and PostgreSQL API.
 - [Weather Me](https://github.com/pooch1e/weather-me): Next.js weather app with geolocation and forecasts.
-- [Task-CLI](https://github.com/pooch1e/task-cli): Local-first Go CLI that generates user stories and tasks with LLMs.
-- [ThreeJs Experiments](https://www.playgroundtest.fyi/): GLSL shader and WebGL experiments with a Go API.
+- [Artist website](https://www.madzoo.lol/): Splash page for the artist Madge Zhou.
+- [Birthday website](https://trudibirthday.studio/): Plain HTML, CSS and JavaScript birthday card.
 
 ## Links
 
@@ -29,4 +34,4 @@
 
 ## Tech
 
-React 19, TypeScript, Vite, Tailwind CSS 4, Three.js, React Three Fiber, GSAP. Hosted on Vercel.
+React 19, TypeScript, Vite, Tailwind CSS 4, Three.js and GLSL. Hosted on Cloudflare.

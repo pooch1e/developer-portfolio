@@ -1,3 +1,5 @@
+/**
+ * Layout barrel — shared chrome rendered on every page.
+ */
 export { default as Header } from './Header';
-export { default as LoadingScreen } from './LoadingScreen';
 export { default as ThemeButton } from './ThemeButton';
