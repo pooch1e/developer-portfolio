@@ -7,6 +7,7 @@ import openGalleryImage from "@/assets/openGalleryImage.jpg";
 import taskCliImage from "@/assets/taskCli.jpg";
 import threeJsImage from "@/assets/threejsExperiments.jpg";
 import skacubeImage from "@/assets/skacubeImage.jpg";
+import fiveHundredImage from "@/assets/fiveHundredImage.svg";
 
 export interface ProjectLink {
   label: string;
@@ -55,6 +56,14 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    title: "Five Hundred",
+    image: fiveHundredImage,
+    summary:
+      "The Australian card game for four, live in the browser. Each table is a Durable Object running a pure rules engine shared with the client, and empty seats go to bots that forget cards like people do.",
+    tags: ["Expo", "TypeScript", "Cloudflare Durable Objects", "WebSockets", "Playwright"],
+    links: [{ label: "Play", url: "https://five-hundred.joelnskram.workers.dev/" }],
+  },
+  {
     title: "Task-CLI",
     image: taskCliImage,
     summary:
@@ -92,12 +101,6 @@ export const featuredProjects: FeaturedProject[] = [
 ];
 
 export const otherProjects: OtherProject[] = [
-  {
-    title: "Five Hundred",
-    summary:
-      "The Australian card game for four, live in the browser. Each room is a Cloudflare Durable Object running a pure rules engine shared with the client, and empty seats go to bots that forget cards like people do.",
-    links: [{label: 'code', url: 'https://github.com/pooch1e/five-hundred'}, {label: 'live', url: 'https://five-hundred.joelnskram.workers.dev/'}],
-  },
   {
     title: "Katas",
     summary:
