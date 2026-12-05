@@ -3,7 +3,7 @@
  * large screens while the right column (bio, current role, contact details
  * and résumé) scrolls with the page.
  */
-import resume from "../assets/docs/JoelKram_FrontendEngineer_2026.pdf";
+import resume from "../assets/docs/JoelKram_Fullstack_2026.pdf";
 import { Headshot } from "../../World/headshot/Headshot.tsx";
 
 const EMAIL = "joelnskram@gmail.com";
