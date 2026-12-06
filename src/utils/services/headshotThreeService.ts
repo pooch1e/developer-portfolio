@@ -1,7 +1,7 @@
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-type RenderMode = 'normal' | 'wireframe' | 'pointcloud' | 'hybrid';
+type RenderMode = "normal" | "wireframe" | "pointcloud" | "hybrid";
 
 const SWARM_ENTER_SECONDS = 0.9;
 const SWARM_EXIT_SECONDS = 0.6;
@@ -48,7 +48,7 @@ export class HeadshotThreeService {
   mixer: THREE.AnimationMixer | null = null;
   manualControl: boolean = false;
 
-  renderMode: RenderMode = 'normal';
+  renderMode: RenderMode = "normal";
   isDarkMode: boolean = false;
   clock = new THREE.Clock();
   swarmActive: boolean = false;
@@ -91,7 +91,7 @@ export class HeadshotThreeService {
     this.createSpecialMaterials();
     this.loadModel(glbPath);
 
-    window.addEventListener('resize', this.handleResize.bind(this));
+    window.addEventListener("resize", this.handleResize.bind(this));
     this.runLoop();
   }
 
@@ -165,24 +165,22 @@ export class HeadshotThreeService {
           const action = this.mixer.clipAction(gltf.animations[0]);
           action.play();
         }
-
-        console.log('Model loaded successfully');
       },
       (progress) => {
         console.log(
-          'Loading progress:',
-          (progress.loaded / progress.total) * 100 + '%'
+          "Loading progress:",
+          (progress.loaded / progress.total) * 100 + "%",
         );
       },
       (error) => {
-        console.error('Error loading model:', error);
-      }
+        console.error("Error loading model:", error);
+      },
     );
   }
 
   setRenderMode(mode: RenderMode): void {
     if (!this.model) {
-      console.warn('Model not loaded yet');
+      console.warn("Model not loaded yet");
       return;
     }
 
@@ -209,21 +207,21 @@ export class HeadshotThreeService {
         objectsToRemove.forEach((obj) => parent.remove(obj));
 
         switch (mode) {
-          case 'normal':
+          case "normal":
             mesh.material = originalMaterial!;
             mesh.visible = true;
             break;
 
-          case 'wireframe':
+          case "wireframe":
             mesh.material = this.wireframeMaterial!.clone();
             mesh.visible = true;
             break;
 
-          case 'pointcloud':
+          case "pointcloud":
             mesh.visible = false;
             const points = new THREE.Points(
               geometry,
-              this.addSwarm(this.pointCloudMaterial!.clone())
+              this.addSwarm(this.pointCloudMaterial!.clone()),
             );
             points.position.copy(mesh.position);
             points.rotation.copy(mesh.rotation);
@@ -232,14 +230,14 @@ export class HeadshotThreeService {
             parent.add(points);
             break;
 
-          case 'hybrid':
+          case "hybrid":
             mesh.material = this.wireframeMaterial!.clone();
             mesh.material.opacity = 0.3;
             mesh.visible = true;
 
             const hybridPoints = new THREE.Points(
               geometry,
-              this.addSwarm(this.pointCloudMaterial!.clone())
+              this.addSwarm(this.pointCloudMaterial!.clone()),
             );
             hybridPoints.material.size = 0.01;
             hybridPoints.position.copy(mesh.position);
@@ -254,7 +252,7 @@ export class HeadshotThreeService {
   }
 
   setPointCloudStyle(
-    options: { color?: number; size?: number; opacity?: number } = {}
+    options: { color?: number; size?: number; opacity?: number } = {},
   ): void {
     const { color = 0x00ff88, size = 0.02, opacity = 0.8 } = options;
 
@@ -295,8 +293,11 @@ export class HeadshotThreeService {
     mat.onBeforeCompile = (shader) => {
       Object.assign(shader.uniforms, this.swarmUniforms);
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', `#include <common>\n${SWARM_HEADER}`)
-        .replace('#include <project_vertex>', `#include <project_vertex>\n${SWARM_VERTEX}`);
+        .replace("#include <common>", `#include <common>\n${SWARM_HEADER}`)
+        .replace(
+          "#include <project_vertex>",
+          `#include <project_vertex>\n${SWARM_VERTEX}`,
+        );
     };
     return mat;
   }
@@ -315,12 +316,17 @@ export class HeadshotThreeService {
 
   updateSwarm(delta: number): void {
     const swarm = this.swarmUniforms.uSwarm;
-    const step = delta / (this.swarmActive ? SWARM_ENTER_SECONDS : SWARM_EXIT_SECONDS);
-    swarm.value = THREE.MathUtils.clamp(swarm.value + (this.swarmActive ? step : -step), 0, 1);
+    const step =
+      delta / (this.swarmActive ? SWARM_ENTER_SECONDS : SWARM_EXIT_SECONDS);
+    swarm.value = THREE.MathUtils.clamp(
+      swarm.value + (this.swarmActive ? step : -step),
+      0,
+      1,
+    );
 
     this.swarmUniforms.uMouse.value.lerp(
       this.swarmPointer,
-      1 - Math.exp(-delta * SWARM_FOLLOW_RATE)
+      1 - Math.exp(-delta * SWARM_FOLLOW_RATE),
     );
   }
 
@@ -333,7 +339,9 @@ export class HeadshotThreeService {
 
     this.model?.traverse((child) => {
       if ((child as THREE.Points).isPoints) {
-        this.applyPointTheme((child as THREE.Points).material as THREE.PointsMaterial);
+        this.applyPointTheme(
+          (child as THREE.Points).material as THREE.PointsMaterial,
+        );
       }
     });
   }
@@ -346,7 +354,7 @@ export class HeadshotThreeService {
       this.wireframeMaterial.opacity = opacity;
     }
 
-    if (this.model && this.renderMode === 'wireframe') {
+    if (this.model && this.renderMode === "wireframe") {
       this.model.traverse((child) => {
         if ((child as THREE.Mesh).isMesh) {
           const mesh = child as THREE.Mesh;
@@ -430,6 +438,6 @@ export class HeadshotThreeService {
     this.pointCloudMaterial?.dispose();
     this.wireframeMaterial?.dispose();
 
-    window.removeEventListener('resize', this.handleResize.bind(this));
+    window.removeEventListener("resize", this.handleResize.bind(this));
   }
 }
