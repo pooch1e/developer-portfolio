@@ -8,6 +8,7 @@ import taskCliImage from "@/assets/taskCli.jpg";
 import threeJsImage from "@/assets/threejsExperiments.jpg";
 import skacubeImage from "@/assets/skacubeImage.jpg";
 import fiveHundredImage from "@/assets/fiveHundredImage.svg";
+import digitalBabyImage from "@/assets/digitalBabyImage.svg";
 
 export interface ProjectLink {
   label: string;
@@ -31,6 +32,14 @@ export interface OtherProject {
 }
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    title: "Digital Baby",
+    image: digitalBabyImage,
+    summary:
+      "Splash page for Digital Baby, a small studio making playful web experiences. One WebGL canvas prints a 3D baby like a darkroom test strip: nine frames, each through its own GLSL effect and Sabattier re-exposure.",
+    tags: ["React", "Three.js", "GLSL", "Tailwind", "Cloudflare Workers"],
+    links: [{ label: "Live", url: "https://www.digitalbaby.club/" }],
+  },
   {
     title: "SkaCube",
     image: skacubeImage,
