@@ -4,7 +4,7 @@
  * from the slice index.
  */
 import { abs, exp, floor, mx_noise_float, step, vec3 } from 'three/tsl';
-import { SLICES, type Uniforms } from '../uniforms';
+import { MAX_RADIUS, SLICES, type Uniforms } from '../uniforms';
 import { random, type N } from './oneBit';
 
 /** Seconds the idle read head takes to travel the stack. */
@@ -52,5 +52,5 @@ export const sliceRadius = (slice: N, uniforms: Uniforms): N => {
   return body
     .mul(flange.add(1).sub(core))
     .add(sliceGrip(slice, uniforms).mul(0.55))
-    .clamp(0.18, 1.75);
+    .clamp(0.18, MAX_RADIUS);
 };
