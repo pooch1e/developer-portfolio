@@ -10,6 +10,7 @@ export default function ProjectList() {
   return (
     <main className="min-h-screen bg-bg-primary">
       <div className="max-w-5xl mx-auto px-6 py-12">
+        <h1 className="sr-only">Projects</h1>
         <h2 className="font-departure text-sm text-text-muted mb-8">Selected work</h2>
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
           {featuredProjects.map((project) => (

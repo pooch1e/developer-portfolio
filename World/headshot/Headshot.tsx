@@ -1,105 +1,65 @@
 /**
- * Headshot — renders a 3D head scan as a theme-aware point cloud that tilts
- * toward the pointer and swarms while hovered.
+ * Headshot — renders a 3D head scan as a theme-aware point cloud that tips
+ * with the pointer and swarms while hovered.
  */
-import { useRef, useEffect, useLayoutEffect, useState } from 'react';
-import { HeadshotThreeService } from '@/utils/services/headshotThreeService';
-import { useTheme } from '@/provider/ThemeContext';
+import { useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react';
+import { useTheme } from '@/provider/useTheme';
+import { prefersReducedMotion } from '@/utils/motion';
+import { HeadshotScene } from './HeadshotScene';
 
-interface HeadshotProps {
-  glbPath?: string;
-}
+const SCAN_URL = '/assets/draco/joelkscan2.glb';
 
-export function Headshot({
-  glbPath = '/assets/draco/joelkscan2.glb',
-}: HeadshotProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const threeServiceRef = useRef<HeadshotThreeService | null>(null);
-  const [mousePosition, setMousePosition] = useState<{ x: number; y: number }>({
-    x: 0,
-    y: 0,
-  });
+export function Headshot() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sceneRef = useRef<HeadshotScene | null>(null);
   const { isDark } = useTheme();
-  const isDarkRef = useRef(isDark);
+  const currentIsDark = useRef(isDark);
 
   useEffect(() => {
-    if (canvasRef.current) {
-      threeServiceRef.current = new HeadshotThreeService();
-      threeServiceRef.current.isDarkMode = isDarkRef.current;
-      threeServiceRef.current.init(canvasRef.current, glbPath);
-
-      const checkModelLoaded = setInterval(() => {
-        if (threeServiceRef.current?.model) {
-          threeServiceRef.current.setRenderMode('pointcloud');
-          clearInterval(checkModelLoaded);
-        }
-      }, 100);
-    }
+    if (!canvasRef.current) return;
+    const scene = new HeadshotScene(canvasRef.current, currentIsDark.current);
+    sceneRef.current = scene;
+    scene.load(SCAN_URL).catch((error) => console.error('Head scan failed to load', error));
 
     return () => {
-      threeServiceRef.current?.dispose();
+      scene.dispose();
+      sceneRef.current = null;
     };
-  }, [glbPath]);
+  }, []);
 
+  // Layout effect so the points recolour inside the theme view transition.
   useLayoutEffect(() => {
-    isDarkRef.current = isDark;
-    threeServiceRef.current?.setDarkMode(isDark);
+    currentIsDark.current = isDark;
+    sceneRef.current?.setDarkMode(isDark);
   }, [isDark]);
 
-  useEffect(() => {
-    if (threeServiceRef.current?.model) {
-      const rotationY = mousePosition.x * 0.5;
-      const rotationX = -mousePosition.y * 0.3;
-
-      threeServiceRef.current.model.rotation.y = rotationY;
-      threeServiceRef.current.model.rotation.x = rotationX;
-    }
-  }, [mousePosition]);
-
-  const handleMouseMove = (
-    e: React.MouseEvent<HTMLCanvasElement, MouseEvent>
-  ) => {
-    if (!canvasRef.current) return;
-
-    const rect = canvasRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    const x = (e.clientX - centerX) / (rect.width / 2);
-    const y = (e.clientY - centerY) / (rect.height / 2);
-
-    const clampedX = Math.max(-1, Math.min(1, x));
-    const clampedY = Math.max(-1, Math.min(1, y));
-
-    setMousePosition({ x: clampedX, y: clampedY });
-    threeServiceRef.current?.setSwarmPointer(x, -y);
+  const trackPointer = ({ clientX, clientY, currentTarget }: MouseEvent<HTMLCanvasElement>) => {
+    const rect = currentTarget.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const y = ((clientY - rect.top) / rect.height) * 2 - 1;
+    sceneRef.current?.setTilt(y);
+    sceneRef.current?.swarm.setPointer(x, -y);
   };
 
-  const handleMouseEnter = (
-    e: React.MouseEvent<HTMLCanvasElement, MouseEvent>
-  ) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    handleMouseMove(e);
-    threeServiceRef.current?.setSwarmActive(true);
+  const handleEnter = (event: MouseEvent<HTMLCanvasElement>) => {
+    trackPointer(event);
+    if (!prefersReducedMotion()) sceneRef.current?.swarm.setActive(true);
   };
 
-  const handleMouseLeave = () => {
-    setMousePosition({ x: 0, y: 0 });
-    threeServiceRef.current?.setSwarmActive(false);
+  const handleLeave = () => {
+    sceneRef.current?.setTilt(0);
+    sceneRef.current?.swarm.setActive(false);
   };
 
   return (
     <canvas
       ref={canvasRef}
-      className="w-full"
-      style={{
-        aspectRatio: '1/1',
-        maxWidth: '500px',
-        maxHeight: '500px',
-      }}
-      onMouseEnter={handleMouseEnter}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      role="img"
+      aria-label="Point cloud portrait of Joel, from a 3D scan"
+      className="block aspect-square w-full max-w-[500px]"
+      onMouseEnter={handleEnter}
+      onMouseMove={trackPointer}
+      onMouseLeave={handleLeave}
     />
   );
 }

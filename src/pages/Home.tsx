@@ -1,27 +1,25 @@
 /**
- * Home — full-viewport splash that mounts the Three.js World scene into a
- * framed canvas and keeps its background in sync with the active theme.
+ * Home — full-viewport splash that mounts the Three.js World into a framed
+ * panel and keeps its ink in sync with the active theme.
  */
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useTheme } from '../provider/ThemeContext.tsx';
+import { useTheme } from '@/provider/useTheme';
 import { World } from '@world/World';
 
 export default function Home() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<World | null>(null);
   const { isDark } = useTheme();
-  const initialIsDark = useRef(isDark);
+  const currentIsDark = useRef(isDark);
 
   useEffect(() => {
-    if (!canvasRef.current) {
-      return;
-    }
-    const worldInstance = new World(canvasRef.current, initialIsDark.current);
-    worldRef.current = worldInstance;
-    worldInstance.start();
+    if (!frameRef.current) return;
+    const world = new World(frameRef.current, currentIsDark.current);
+    worldRef.current = world;
+    world.start().catch((error) => console.error('Home scene failed to start', error));
 
     return () => {
-      worldRef.current?.stop();
+      world.dispose();
       worldRef.current = null;
     };
   }, []);
@@ -29,20 +27,17 @@ export default function Home() {
   // Layout effect so the canvas repaints inside the theme view transition's
   // update callback, before the new-state snapshot is captured.
   useLayoutEffect(() => {
-    worldRef.current?.setBackgroundColor(isDark);
+    currentIsDark.current = isDark;
+    worldRef.current?.setDarkMode(isDark);
   }, [isDark]);
 
   return (
-    <section className="fixed inset-0 z-20 bg-bg-primary">
-      <div className="h-full w-full p-8 box-border">
-        <div className="w-full h-full border-2 border-border-strong rounded-ui overflow-hidden">
-          <canvas
-            className="w-full h-full block"
-            ref={canvasRef}
-            
-          />
-        </div>
-      </div>
+    <section className="fixed inset-0 z-20 bg-bg-primary p-8">
+      <div
+        ref={frameRef}
+        aria-hidden="true"
+        className="h-full w-full overflow-hidden rounded-ui border-2 border-border-strong"
+      />
     </section>
   );
 }

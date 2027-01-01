@@ -3,11 +3,11 @@
  * large screens while the right column (bio, current role, contact details
  * and résumé) scrolls with the page.
  */
-import resume from "../assets/docs/JoelKram_Fullstack_2026.pdf";
-import { Headshot } from "../../World/headshot/Headshot.tsx";
+import resume from "@/assets/docs/JoelKram_Fullstack_2026.pdf";
+import { textLink } from "@/components/ui/textLink";
+import { Headshot } from "@world/headshot/Headshot";
 
 const EMAIL = "joelnskram@gmail.com";
-const linkClass = "underline underline-offset-4 decoration-1 hover:bg-highlight-hover";
 
 const currentRole = {
   company: "Sentric/Believe",
@@ -24,6 +24,7 @@ const currentRole = {
 export default function About() {
   return (
     <main className="min-h-screen bg-bg-primary">
+      <h1 className="sr-only">About Joel Kram</h1>
       <section className="max-w-5xl mx-auto px-6 py-12 text-text-primary grid gap-10 lg:grid-cols-2 lg:items-start">
         {/* Offset clears the sticky site header so the scan never slides under it. */}
         <div className="lg:sticky lg:top-24">
@@ -58,10 +59,10 @@ export default function About() {
           <section className="flex flex-col gap-3 border-t border-border-primary pt-6">
             <p className="text-text-primary">I'm open to freelance and contract work.</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 font-departure">
-              <a href={`mailto:${EMAIL}`} className={linkClass}>
+              <a href={`mailto:${EMAIL}`} className={textLink}>
                 {EMAIL}
               </a>
-              <a href={resume} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <a href={resume} target="_blank" rel="noopener noreferrer" className={textLink}>
                 Résumé (PDF)
               </a>
               <span className="text-text-muted">London/Melbourne</span>

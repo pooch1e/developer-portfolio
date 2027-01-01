@@ -4,6 +4,7 @@
  * the content comes first.
  */
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { textLink } from "@/components/ui/textLink";
 
 const ROLE = "Frontend Engineer";
 const POSITIONING =
@@ -19,8 +20,6 @@ const externalLinks = [
   { href: "https://www.linkedin.com/in/joel-kram/", label: "LinkedIn" },
 ];
 
-const linkClass = "underline underline-offset-4 decoration-1 hover:bg-highlight-hover";
-
 function NavLinks({ direction }: { direction: "row" | "column" }) {
   const layout = direction === "row" ? "flex-row gap-6" : "flex-col items-start gap-3";
   return (
@@ -30,7 +29,7 @@ function NavLinks({ direction }: { direction: "row" | "column" }) {
           key={to}
           to={to}
           className={({ isActive }) =>
-            `${linkClass} ${isActive ? "text-text-primary" : "text-text-secondary"}`
+            `${textLink} ${isActive ? "text-text-primary" : "text-text-secondary"}`
           }
         >
           {label}
@@ -42,7 +41,7 @@ function NavLinks({ direction }: { direction: "row" | "column" }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${linkClass} text-text-secondary`}
+          className={`${textLink} text-text-secondary`}
         >
           {label}
         </a>
@@ -56,7 +55,7 @@ export default function Header() {
 
   if (isHomePage) {
     return (
-      <header className="relative z-40 p-12 text-text-primary">
+      <header className="relative z-40 w-fit max-w-full p-12 text-text-primary">
         <h1 className="font-departure text-6xl md:text-8xl tracking-[-0.3px] inline-block hover:bg-highlight-hover">
           <Link to="/" aria-label="Joel Kram, home">
             Joel Kram
