@@ -7,6 +7,7 @@
  */
 import { Link } from "react-router-dom";
 import type { FeaturedProject } from "@/data/projects";
+import { textLink } from "@/components/ui/textLink";
 import { ExternalLinks } from "./ExternalLinks";
 
 export default function ProjectCard({ title, image, summary, tags, status, caseStudy, links }: FeaturedProject) {
@@ -35,7 +36,7 @@ export default function ProjectCard({ title, image, summary, tags, status, caseS
 
       <div className="flex flex-wrap content-start gap-x-5 gap-y-2 pt-2 font-departure text-sm">
         {caseStudy && (
-          <Link to={caseStudy} className="text-text-primary underline underline-offset-4 decoration-1 hover:bg-highlight-hover">
+          <Link to={caseStudy} className={`${textLink} text-text-primary`}>
             Read the case study
           </Link>
         )}

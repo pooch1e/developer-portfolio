@@ -60,7 +60,7 @@
   }
 
   .dark {
-    /* --bg-primary is mirrored as DARK_BG in World/services/BackgroundColourTheme.ts. */
+    /* --text-primary is mirrored as DARK_INK in World/World.ts. */
     --bg-primary: #222222; /* soot */
     --bg-secondary: #18181b; /* zinc-900 */
     --surface: #444444; 

@@ -34,4 +34,4 @@
 
 ## Tech
 
-React 19, TypeScript, Vite, Tailwind CSS 4, Three.js and GLSL. Hosted on Cloudflare.
+React 19, TypeScript, Vite, Tailwind CSS 4, Three.js, TSL and GLSL. Hosted on Cloudflare.

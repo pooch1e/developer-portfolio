@@ -4,6 +4,7 @@
  */
 import { Link, Navigate, useParams } from "react-router-dom";
 import { findCaseStudy } from "@/data/caseStudies";
+import { textLink } from "@/components/ui/textLink";
 import { ExternalLinks } from "@/components/projects";
 
 export default function CaseStudy() {
@@ -17,12 +18,12 @@ export default function CaseStudy() {
       <article className="max-w-3xl mx-auto px-6 py-12">
         <Link
           to="/projects"
-          className="font-departure text-sm text-text-muted underline underline-offset-4 decoration-1 hover:bg-highlight-hover"
+          className={`${textLink} font-departure text-sm text-text-muted`}
         >
           Back to projects
         </Link>
 
-        <h2 className="font-departure text-4xl md:text-5xl text-text-primary tracking-[-0.3px] mt-8">{title}</h2>
+        <h1 className="font-departure text-4xl md:text-5xl text-text-primary tracking-[-0.3px] mt-8">{title}</h1>
         <p className="mt-4 text-lg text-text-secondary leading-relaxed max-w-prose">{intro}</p>
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-departure text-sm">
           <ExternalLinks links={links} />
@@ -45,7 +46,7 @@ export default function CaseStudy() {
 
         {sections.map(({ heading, body }) => (
           <section key={heading} className="mt-14">
-            <h3 className="font-departure text-xl text-text-primary tracking-[-0.3px]">{heading}</h3>
+            <h2 className="font-departure text-xl text-text-primary tracking-[-0.3px]">{heading}</h2>
             {body.map((paragraph, index) => (
               <p key={index} className="mt-4 text-text-secondary leading-relaxed max-w-prose">
                 {paragraph}

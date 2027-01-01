@@ -2,7 +2,7 @@
  * ThemeButton — fixed light/dark toggle pinned to the right edge of the
  * viewport.
  */
-import { useTheme } from '../../provider/ThemeContext.tsx';
+import { useTheme } from '@/provider/useTheme';
 
 export default function ThemeButton() {
   const { isDark, toggleTheme } = useTheme();

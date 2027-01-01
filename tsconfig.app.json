@@ -20,9 +20,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      "@world/*": ["World/*"],
-      "@shaders/*": ["shaders/*"]
+      "@world/*": ["World/*"]
     }
   },
-  "include": ["src", "World/headshot", "src/vite-env.d.ts", "shaders", "data"]
+  "include": ["src", "World"]
 }

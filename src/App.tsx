@@ -5,7 +5,7 @@
  */
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { ThemeProvider } from "./provider/ThemeContext";
+import { ThemeProvider } from "./provider/ThemeProvider";
 import { Header, ThemeButton } from "./components/layout";
 
 const HomeSplash = lazy(() => import("./pages/Home"));
@@ -26,6 +26,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<Navigate to="/about" replace />} />
           <Route path="/experience" element={<Navigate to="/about" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </ThemeProvider>
