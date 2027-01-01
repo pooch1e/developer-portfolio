@@ -10,6 +10,8 @@ import { uniform } from 'three/tsl';
 export const SLICES = 38;
 /** World-space distance between platter centres. */
 export const SLICE_GAP = 0.116;
+/** Widest a platter can get, in world units. */
+export const MAX_RADIUS = 1.75;
 /** Downward tilt of the camera, in radians. */
 export const TILT = 0.42;
 

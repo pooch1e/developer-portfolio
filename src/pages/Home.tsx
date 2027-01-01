@@ -3,6 +3,7 @@
  * panel and keeps its ink in sync with the active theme.
  */
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { MAIN_NAV_ID } from '@/components/layout/mainNav';
 import { useTheme } from '@/provider/useTheme';
 import { World } from '@world/World';
 
@@ -14,7 +15,8 @@ export default function Home() {
 
   useEffect(() => {
     if (!frameRef.current) return;
-    const world = new World(frameRef.current, currentIsDark.current);
+    const nav = document.getElementById(MAIN_NAV_ID);
+    const world = new World(frameRef.current, nav, currentIsDark.current);
     worldRef.current = world;
     world.start().catch((error) => console.error('Home scene failed to start', error));
 

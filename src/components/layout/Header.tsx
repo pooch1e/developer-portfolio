@@ -5,6 +5,7 @@
  */
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { textLink } from "@/components/ui/textLink";
+import { MAIN_NAV_ID } from "./mainNav";
 
 const ROLE = "Frontend Engineer";
 const POSITIONING =
@@ -23,7 +24,11 @@ const externalLinks = [
 function NavLinks({ direction }: { direction: "row" | "column" }) {
   const layout = direction === "row" ? "flex-row gap-6" : "flex-col items-start gap-3";
   return (
-    <nav aria-label="Main navigation" className={`flex ${layout} font-departure`}>
+    <nav
+      id={MAIN_NAV_ID}
+      aria-label="Main navigation"
+      className={`flex w-fit ${layout} font-departure`}
+    >
       {internalLinks.map(({ to, label }) => (
         <NavLink
           key={to}

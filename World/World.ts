@@ -5,7 +5,7 @@
  */
 import { Clock, Scene, WebGPURenderer } from 'three/webgpu';
 import { prefersReducedMotion } from '@/utils/motion';
-import { createCamera, frameStack } from './framing';
+import { createCamera, frameStack, type NavEdges } from './framing';
 import { PointerControl } from './PointerControl';
 import { createStack } from './stack';
 import { createStreams } from './streams';
@@ -36,6 +36,8 @@ export class World {
 
   constructor(
     private readonly frame: HTMLElement,
+    /** The page nav drawn over the frame, which the stack keeps clear of. */
+    private readonly nav: HTMLElement | null,
     isDark: boolean
   ) {
     this.canvas.className = 'block max-w-none [image-rendering:pixelated]';
@@ -63,6 +65,10 @@ export class World {
     }
     this.ready = true;
     this.resizeObserver.observe(this.frame);
+    // The text above the nav can rewrap without the frame resizing, for example
+    // when the web font arrives, so watch the header around the nav too.
+    const header = this.nav?.closest('header');
+    if (header) this.resizeObserver.observe(header);
     // With reduced motion the scene is a still, redrawn on resize and theme change.
     if (this.pointer) this.renderer.setAnimationLoop(() => this.tick());
   }
@@ -97,8 +103,22 @@ export class World {
     this.renderer.setSize(width, height, false);
     this.canvas.style.width = `${width * PIXEL_SIZE}px`;
     this.canvas.style.height = `${height * PIXEL_SIZE}px`;
-    frameStack(this.camera, this.uniforms, width * PIXEL_SIZE, height * PIXEL_SIZE);
+    frameStack(
+      this.camera,
+      this.uniforms,
+      width * PIXEL_SIZE,
+      height * PIXEL_SIZE,
+      this.navEdges()
+    );
     this.render();
+  }
+
+  private navEdges(): NavEdges {
+    if (!this.nav) return { top: 0, right: 0 };
+    const frame = this.frame.getBoundingClientRect();
+    const nav = this.nav.getBoundingClientRect();
+    // The frame is fixed and the nav scrolls, so measure as if scrolled to the top.
+    return { top: nav.top + window.scrollY - frame.top, right: nav.right - frame.left };
   }
 
   private tick() {
